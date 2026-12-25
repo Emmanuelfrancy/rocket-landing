@@ -1,0 +1,437 @@
+Held-out test: 300 drops, full difficulty (standard start range)
+Future drops: 1000 new drops, full difficulty
+
+Test PPO: 294/300 = 98.0% (95% CI 95.7% to 99.1%)
+Test random: 0/300 = 0.0%
+Future PPO: 983/1000 = 98.3% (95% CI 97.3% to 98.9%)
+
+Outcome probabilities on the 1000 future drops:
+  landed           983  98.3%
+  missed_pad         0  0.0%
+  too_fast           0  0.0%
+  sideways_speed     1  0.1%
+  too_tilted        16  1.6%
+  out_of_bounds      0  0.0%
+  fell_over          0  0.0%
+  timeout            0  0.0%
+
+Success probability by start difficulty:
+  level 0.25  200/200  100.0%
+  level 0.4   200/200  100.0%
+  level 0.55  200/200  100.0%
+  level 0.7   200/200  100.0%
+  level 0.85  199/200  99.5%
+  level 1.0   194/200  97.0%
+
+PROBABILITY REPORT JSON
+{
+  "safe_window": {
+    "pad_radius_m": 3.5,
+    "max_vertical_speed_m_s": 1.5,
+    "max_horizontal_speed_m_s": 0.8,
+    "max_tilt_rad": 0.12,
+    "max_steps": 900
+  },
+  "test": {
+    "episodes": 300,
+    "successes": 294,
+    "success_rate": 0.98,
+    "success_probability_95ci": [
+      0.9571,
+      0.9908
+    ],
+    "mean_score": 87.76,
+    "outcome_probabilities": {
+      "landed": {
+        "count": 294,
+        "probability": 0.98
+      },
+      "missed_pad": {
+        "count": 0,
+        "probability": 0.0
+      },
+      "too_fast": {
+        "count": 0,
+        "probability": 0.0
+      },
+      "sideways_speed": {
+        "count": 0,
+        "probability": 0.0
+      },
+      "too_tilted": {
+        "count": 5,
+        "probability": 0.0167
+      },
+      "out_of_bounds": {
+        "count": 0,
+        "probability": 0.0
+      },
+      "fell_over": {
+        "count": 0,
+        "probability": 0.0
+      },
+      "timeout": {
+        "count": 1,
+        "probability": 0.0033
+      }
+    }
+  },
+  "test_random": {
+    "episodes": 300,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_probability_95ci": [
+      0.0,
+      0.0126
+    ],
+    "mean_score": null,
+    "outcome_probabilities": {
+      "landed": {
+        "count": 0,
+        "probability": 0.0
+      },
+      "missed_pad": {
+        "count": 1,
+        "probability": 0.0033
+      },
+      "too_fast": {
+        "count": 0,
+        "probability": 0.0
+      },
+      "sideways_speed": {
+        "count": 0,
+        "probability": 0.0
+      },
+      "too_tilted": {
+        "count": 0,
+        "probability": 0.0
+      },
+      "out_of_bounds": {
+        "count": 249,
+        "probability": 0.83
+      },
+      "fell_over": {
+        "count": 0,
+        "probability": 0.0
+      },
+      "timeout": {
+        "count": 50,
+        "probability": 0.1667
+      }
+    }
+  },
+  "future": {
+    "episodes": 1000,
+    "successes": 983,
+    "success_rate": 0.983,
+    "success_probability_95ci": [
+      0.9729,
+      0.9894
+    ],
+    "mean_score": 88.18,
+    "outcome_probabilities": {
+      "landed": {
+        "count": 983,
+        "probability": 0.983
+      },
+      "missed_pad": {
+        "count": 0,
+        "probability": 0.0
+      },
+      "too_fast": {
+        "count": 0,
+        "probability": 0.0
+      },
+      "sideways_speed": {
+        "count": 1,
+        "probability": 0.001
+      },
+      "too_tilted": {
+        "count": 16,
+        "probability": 0.016
+      },
+      "out_of_bounds": {
+        "count": 0,
+        "probability": 0.0
+      },
+      "fell_over": {
+        "count": 0,
+        "probability": 0.0
+      },
+      "timeout": {
+        "count": 0,
+        "probability": 0.0
+      }
+    },
+    "seed_start": 70000,
+    "seed_end": 70999
+  },
+  "by_difficulty": {
+    "0.25": {
+      "episodes": 200,
+      "successes": 200,
+      "success_rate": 1.0,
+      "success_probability_95ci": [
+        0.9812,
+        1.0
+      ],
+      "mean_score": 89.21,
+      "outcome_probabilities": {
+        "landed": {
+          "count": 200,
+          "probability": 1.0
+        },
+        "missed_pad": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_fast": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "sideways_speed": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_tilted": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "out_of_bounds": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "fell_over": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "timeout": {
+          "count": 0,
+          "probability": 0.0
+        }
+      }
+    },
+    "0.4": {
+      "episodes": 200,
+      "successes": 200,
+      "success_rate": 1.0,
+      "success_probability_95ci": [
+        0.9812,
+        1.0
+      ],
+      "mean_score": 89.06,
+      "outcome_probabilities": {
+        "landed": {
+          "count": 200,
+          "probability": 1.0
+        },
+        "missed_pad": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_fast": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "sideways_speed": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_tilted": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "out_of_bounds": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "fell_over": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "timeout": {
+          "count": 0,
+          "probability": 0.0
+        }
+      }
+    },
+    "0.55": {
+      "episodes": 200,
+      "successes": 200,
+      "success_rate": 1.0,
+      "success_probability_95ci": [
+        0.9812,
+        1.0
+      ],
+      "mean_score": 88.71,
+      "outcome_probabilities": {
+        "landed": {
+          "count": 200,
+          "probability": 1.0
+        },
+        "missed_pad": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_fast": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "sideways_speed": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_tilted": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "out_of_bounds": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "fell_over": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "timeout": {
+          "count": 0,
+          "probability": 0.0
+        }
+      }
+    },
+    "0.7": {
+      "episodes": 200,
+      "successes": 200,
+      "success_rate": 1.0,
+      "success_probability_95ci": [
+        0.9812,
+        1.0
+      ],
+      "mean_score": 88.49,
+      "outcome_probabilities": {
+        "landed": {
+          "count": 200,
+          "probability": 1.0
+        },
+        "missed_pad": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_fast": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "sideways_speed": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_tilted": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "out_of_bounds": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "fell_over": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "timeout": {
+          "count": 0,
+          "probability": 0.0
+        }
+      }
+    },
+    "0.85": {
+      "episodes": 200,
+      "successes": 199,
+      "success_rate": 0.995,
+      "success_probability_95ci": [
+        0.9722,
+        0.9991
+      ],
+      "mean_score": 88.06,
+      "outcome_probabilities": {
+        "landed": {
+          "count": 199,
+          "probability": 0.995
+        },
+        "missed_pad": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_fast": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "sideways_speed": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_tilted": {
+          "count": 1,
+          "probability": 0.005
+        },
+        "out_of_bounds": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "fell_over": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "timeout": {
+          "count": 0,
+          "probability": 0.0
+        }
+      }
+    },
+    "1.0": {
+      "episodes": 200,
+      "successes": 194,
+      "success_rate": 0.97,
+      "success_probability_95ci": [
+        0.9361,
+        0.9862
+      ],
+      "mean_score": 88.11,
+      "outcome_probabilities": {
+        "landed": {
+          "count": 194,
+          "probability": 0.97
+        },
+        "missed_pad": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_fast": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "sideways_speed": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_tilted": {
+          "count": 4,
+          "probability": 0.02
+        },
+        "out_of_bounds": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "fell_over": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "timeout": {
+          "count": 2,
+          "probability": 0.01
+        }
+      }
+    }
+  }
+}
+
+Wrote probability block to C:\Users\Admin\.config\freebuff-desktop\local-projects\4fd5d8f8-9ea8-4e94-a9f5-173bc824f1c9\rocket-landing\models\ppo3d_metrics.json

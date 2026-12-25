@@ -1,0 +1,748 @@
+{
+  "project": "TriThrust 3D",
+  "trained_at": "2026-12-25T12:53:13+00:00",
+  "model": {
+    "type": "PPO actor network (MLP) + MuJoCo attitude motor mixer",
+    "architecture": [
+      12,
+      64,
+      64,
+      3
+    ],
+    "hidden_layers": [
+      64,
+      64
+    ],
+    "activation": "tanh",
+    "parameters": 5187,
+    "inputs": [
+      "x",
+      "y",
+      "height",
+      "vx",
+      "vy",
+      "vz",
+      "body_z_x",
+      "body_z_y",
+      "wx",
+      "wy",
+      "wz",
+      "fuel"
+    ],
+    "outputs": [
+      "throttle command",
+      "lean x command",
+      "lean y command"
+    ],
+    "motor_mixer": "PD attitude loop: Kp 4000, Kd 3000, max torque 1500 N m, max lean 0.35 rad",
+    "physics_engine": "MuJoCo 4.2.0",
+    "policy_file": "ppo3d_policy.json"
+  },
+  "training": {
+    "method": "Proximal Policy Optimization (PPO, reinforcement learning)",
+    "library": "Stable-Baselines3 2.9.2",
+    "physics_engine": "MuJoCo 4.2.0",
+    "timesteps": 81920,
+    "total_timesteps": 450560,
+    "warm_start": {
+      "enabled": true,
+      "teacher": "rule-based guidance controller (training/expert_3d.py)",
+      "demo_episodes": 200,
+      "demo_transitions": 130661,
+      "bc_steps": 2500,
+      "bc_batch": 512,
+      "bc_learning_rate": 0.001,
+      "bc_final_mse": 0.00035
+    },
+    "n_envs": 8,
+    "n_steps": 256,
+    "batch_size": 256,
+    "epochs": 4,
+    "gamma": 0.999,
+    "gae_lambda": 0.98,
+    "clip_range": 0.1,
+    "learning_rate": 8e-05,
+    "ent_coef": 0.0,
+    "log_std_init": -2.0,
+    "target_kl": 0.02,
+    "curriculum_mode": "none",
+    "curriculum_steps": 240000,
+    "difficulty_step": 0.15,
+    "advance_success": 0.75,
+    "start_difficulty": 1.0,
+    "final_train_difficulty": 1.0,
+    "eval_difficulty": 1.0,
+    "random_seed": 42,
+    "train_seconds": 669.7,
+    "best_dev_timesteps": 81920,
+    "dt": 0.02,
+    "max_steps": 900,
+    "reward": {
+      "progress_scale": 300.0,
+      "alive_bonus": 0.1,
+      "landing_bonus": 500.0,
+      "crash_penalty": -400.0,
+      "timeout_penalty": -450.0,
+      "touchdown_shaping": 300.0,
+      "pad_approach_penalty": 0.03,
+      "reward_scale": 0.01
+    }
+  },
+  "dev": {
+    "episodes": 30,
+    "seed_start": 20000,
+    "history": [
+      {
+        "timesteps": 0,
+        "train_difficulty": 1.0,
+        "dev_success_rate": 1.0,
+        "mean_reward": 1050.41,
+        "dev_reward": 1050.41,
+        "mean_steps": 0.0,
+        "dev_successes": 30,
+        "dev_episodes": 30
+      },
+      {
+        "timesteps": 20480,
+        "train_difficulty": 1.0,
+        "dev_success_rate": 1.0,
+        "mean_reward": 1049.3,
+        "dev_reward": 1049.3,
+        "mean_steps": 0.0,
+        "dev_successes": 30,
+        "dev_episodes": 30
+      },
+      {
+        "timesteps": 40960,
+        "train_difficulty": 1.0,
+        "dev_success_rate": 1.0,
+        "mean_reward": 1048.04,
+        "dev_reward": 1048.04,
+        "mean_steps": 0.0,
+        "dev_successes": 30,
+        "dev_episodes": 30
+      },
+      {
+        "timesteps": 61440,
+        "train_difficulty": 1.0,
+        "dev_success_rate": 1.0,
+        "mean_reward": 1048.86,
+        "dev_reward": 1048.86,
+        "mean_steps": 0.0,
+        "dev_successes": 30,
+        "dev_episodes": 30
+      },
+      {
+        "timesteps": 81920,
+        "train_difficulty": 1.0,
+        "dev_success_rate": 1.0,
+        "mean_reward": 1051.66,
+        "dev_reward": 1051.66,
+        "mean_steps": 0.0,
+        "dev_successes": 30,
+        "dev_episodes": 30
+      },
+      {
+        "timesteps": 102400,
+        "train_difficulty": 1.0,
+        "dev_success_rate": 1.0,
+        "mean_reward": 1051.61,
+        "dev_reward": 1051.61,
+        "mean_steps": 0.0,
+        "dev_successes": 30,
+        "dev_episodes": 30
+      },
+      {
+        "timesteps": 122880,
+        "train_difficulty": 1.0,
+        "dev_success_rate": 1.0,
+        "mean_reward": 1043.91,
+        "dev_reward": 1043.91,
+        "mean_steps": 0.0,
+        "dev_successes": 30,
+        "dev_episodes": 30
+      },
+      {
+        "timesteps": 143360,
+        "train_difficulty": 1.0,
+        "dev_success_rate": 1.0,
+        "mean_reward": 1043.6,
+        "dev_reward": 1043.6,
+        "mean_steps": 0.0,
+        "dev_successes": 30,
+        "dev_episodes": 30
+      },
+      {
+        "timesteps": 163840,
+        "train_difficulty": 1.0,
+        "dev_success_rate": 0.9667,
+        "mean_reward": 996.31,
+        "dev_reward": 996.31,
+        "mean_steps": 0.0,
+        "dev_successes": 29,
+        "dev_episodes": 30
+      },
+      {
+        "timesteps": 184320,
+        "train_difficulty": 1.0,
+        "dev_success_rate": 0.9333,
+        "mean_reward": 963.38,
+        "dev_reward": 963.38,
+        "mean_steps": 0.0,
+        "dev_successes": 28,
+        "dev_episodes": 30
+      },
+      {
+        "timesteps": 204800,
+        "train_difficulty": 1.0,
+        "dev_success_rate": 0.9333,
+        "mean_reward": 960.33,
+        "dev_reward": 960.33,
+        "mean_steps": 0.0,
+        "dev_successes": 28,
+        "dev_episodes": 30
+      },
+      {
+        "timesteps": 225280,
+        "train_difficulty": 1.0,
+        "dev_success_rate": 0.9333,
+        "mean_reward": 955.86,
+        "dev_reward": 955.86,
+        "mean_steps": 0.0,
+        "dev_successes": 28,
+        "dev_episodes": 30
+      },
+      {
+        "timesteps": 245760,
+        "train_difficulty": 1.0,
+        "dev_success_rate": 0.9333,
+        "mean_reward": 951.26,
+        "dev_reward": 951.26,
+        "mean_steps": 0.0,
+        "dev_successes": 28,
+        "dev_episodes": 30
+      },
+      {
+        "timesteps": 266240,
+        "train_difficulty": 1.0,
+        "dev_success_rate": 0.9333,
+        "mean_reward": 944.23,
+        "dev_reward": 944.23,
+        "mean_steps": 0.0,
+        "dev_successes": 28,
+        "dev_episodes": 30
+      },
+      {
+        "timesteps": 286720,
+        "train_difficulty": 1.0,
+        "dev_success_rate": 0.9333,
+        "mean_reward": 944.34,
+        "dev_reward": 944.34,
+        "mean_steps": 0.0,
+        "dev_successes": 28,
+        "dev_episodes": 30
+      },
+      {
+        "timesteps": 307200,
+        "train_difficulty": 1.0,
+        "dev_success_rate": 0.9333,
+        "mean_reward": 938.98,
+        "dev_reward": 938.98,
+        "mean_steps": 0.0,
+        "dev_successes": 28,
+        "dev_episodes": 30
+      },
+      {
+        "timesteps": 327680,
+        "train_difficulty": 1.0,
+        "dev_success_rate": 0.9333,
+        "mean_reward": 944.2,
+        "dev_reward": 944.2,
+        "mean_steps": 0.0,
+        "dev_successes": 28,
+        "dev_episodes": 30
+      },
+      {
+        "timesteps": 348160,
+        "train_difficulty": 1.0,
+        "dev_success_rate": 0.9333,
+        "mean_reward": 941.44,
+        "dev_reward": 941.44,
+        "mean_steps": 0.0,
+        "dev_successes": 28,
+        "dev_episodes": 30
+      },
+      {
+        "timesteps": 368640,
+        "train_difficulty": 1.0,
+        "dev_success_rate": 0.9,
+        "mean_reward": 912.4,
+        "dev_reward": 912.4,
+        "mean_steps": 0.0,
+        "dev_successes": 27,
+        "dev_episodes": 30
+      },
+      {
+        "timesteps": 389120,
+        "train_difficulty": 1.0,
+        "dev_success_rate": 0.8667,
+        "mean_reward": 872.97,
+        "dev_reward": 872.97,
+        "mean_steps": 0.0,
+        "dev_successes": 26,
+        "dev_episodes": 30
+      },
+      {
+        "timesteps": 409600,
+        "train_difficulty": 1.0,
+        "dev_success_rate": 0.8333,
+        "mean_reward": 822.78,
+        "dev_reward": 822.78,
+        "mean_steps": 0.0,
+        "dev_successes": 25,
+        "dev_episodes": 30
+      },
+      {
+        "timesteps": 430080,
+        "train_difficulty": 1.0,
+        "dev_success_rate": 0.8,
+        "mean_reward": 790.2,
+        "dev_reward": 790.2,
+        "mean_steps": 0.0,
+        "dev_successes": 24,
+        "dev_episodes": 30
+      },
+      {
+        "timesteps": 450560,
+        "train_difficulty": 1.0,
+        "dev_success_rate": 0.8667,
+        "mean_reward": 864.48,
+        "dev_reward": 864.48,
+        "mean_steps": 0.0,
+        "dev_successes": 26,
+        "dev_episodes": 30
+      }
+    ],
+    "best_success_rate": 1.0,
+    "best_reward": 1051.66
+  },
+  "test": {
+    "episodes": 300,
+    "seed_start": 50000,
+    "seed_end": 50299,
+    "ppo": {
+      "episodes": 300,
+      "successes": 294,
+      "success_rate": 0.98,
+      "failure_reasons": {
+        "landed": 294,
+        "timeout": 1,
+        "too_tilted": 5
+      },
+      "mean_score": 87.76,
+      "mean_fuel_percent": 13.3,
+      "mean_duration": 14.78,
+      "worst_touchdown_vz": 0.59,
+      "worst_touchdown_vh": 0.4,
+      "worst_touchdown_angle_deg": 6.86,
+      "success_probability_95ci": [
+        0.9571,
+        0.9908
+      ],
+      "outcome_probabilities": {
+        "landed": {
+          "count": 294,
+          "probability": 0.98
+        },
+        "missed_pad": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_fast": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "sideways_speed": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_tilted": {
+          "count": 5,
+          "probability": 0.0167
+        },
+        "out_of_bounds": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "fell_over": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "timeout": {
+          "count": 1,
+          "probability": 0.0033
+        }
+      }
+    },
+    "random": {
+      "episodes": 300,
+      "successes": 0,
+      "success_rate": 0.0,
+      "failure_reasons": {
+        "missed_pad": 2,
+        "out_of_bounds": 248,
+        "timeout": 50
+      },
+      "success_probability_95ci": [
+        0.0,
+        0.0126
+      ],
+      "outcome_probabilities": {
+        "landed": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "missed_pad": {
+          "count": 1,
+          "probability": 0.0033
+        },
+        "too_fast": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "sideways_speed": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_tilted": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "out_of_bounds": {
+          "count": 249,
+          "probability": 0.83
+        },
+        "fell_over": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "timeout": {
+          "count": 50,
+          "probability": 0.1667
+        }
+      }
+    }
+  },
+  "future": {
+    "episodes": 1000,
+    "successes": 983,
+    "success_rate": 0.983,
+    "success_probability_95ci": [
+      0.9729,
+      0.9894
+    ],
+    "mean_score": 88.18,
+    "outcome_probabilities": {
+      "landed": {
+        "count": 983,
+        "probability": 0.983
+      },
+      "missed_pad": {
+        "count": 0,
+        "probability": 0.0
+      },
+      "too_fast": {
+        "count": 0,
+        "probability": 0.0
+      },
+      "sideways_speed": {
+        "count": 1,
+        "probability": 0.001
+      },
+      "too_tilted": {
+        "count": 16,
+        "probability": 0.016
+      },
+      "out_of_bounds": {
+        "count": 0,
+        "probability": 0.0
+      },
+      "fell_over": {
+        "count": 0,
+        "probability": 0.0
+      },
+      "timeout": {
+        "count": 0,
+        "probability": 0.0
+      }
+    },
+    "seed_start": 70000,
+    "seed_end": 70999
+  },
+  "probability_by_difficulty": {
+    "0.25": {
+      "episodes": 200,
+      "successes": 200,
+      "success_rate": 1.0,
+      "success_probability_95ci": [
+        0.9812,
+        1.0
+      ],
+      "mean_score": 89.21,
+      "outcome_probabilities": {
+        "landed": {
+          "count": 200,
+          "probability": 1.0
+        },
+        "missed_pad": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_fast": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "sideways_speed": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_tilted": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "out_of_bounds": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "fell_over": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "timeout": {
+          "count": 0,
+          "probability": 0.0
+        }
+      }
+    },
+    "0.4": {
+      "episodes": 200,
+      "successes": 200,
+      "success_rate": 1.0,
+      "success_probability_95ci": [
+        0.9812,
+        1.0
+      ],
+      "mean_score": 89.06,
+      "outcome_probabilities": {
+        "landed": {
+          "count": 200,
+          "probability": 1.0
+        },
+        "missed_pad": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_fast": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "sideways_speed": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_tilted": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "out_of_bounds": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "fell_over": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "timeout": {
+          "count": 0,
+          "probability": 0.0
+        }
+      }
+    },
+    "0.55": {
+      "episodes": 200,
+      "successes": 200,
+      "success_rate": 1.0,
+      "success_probability_95ci": [
+        0.9812,
+        1.0
+      ],
+      "mean_score": 88.71,
+      "outcome_probabilities": {
+        "landed": {
+          "count": 200,
+          "probability": 1.0
+        },
+        "missed_pad": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_fast": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "sideways_speed": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_tilted": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "out_of_bounds": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "fell_over": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "timeout": {
+          "count": 0,
+          "probability": 0.0
+        }
+      }
+    },
+    "0.7": {
+      "episodes": 200,
+      "successes": 200,
+      "success_rate": 1.0,
+      "success_probability_95ci": [
+        0.9812,
+        1.0
+      ],
+      "mean_score": 88.49,
+      "outcome_probabilities": {
+        "landed": {
+          "count": 200,
+          "probability": 1.0
+        },
+        "missed_pad": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_fast": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "sideways_speed": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_tilted": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "out_of_bounds": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "fell_over": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "timeout": {
+          "count": 0,
+          "probability": 0.0
+        }
+      }
+    },
+    "0.85": {
+      "episodes": 200,
+      "successes": 199,
+      "success_rate": 0.995,
+      "success_probability_95ci": [
+        0.9722,
+        0.9991
+      ],
+      "mean_score": 88.06,
+      "outcome_probabilities": {
+        "landed": {
+          "count": 199,
+          "probability": 0.995
+        },
+        "missed_pad": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_fast": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "sideways_speed": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_tilted": {
+          "count": 1,
+          "probability": 0.005
+        },
+        "out_of_bounds": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "fell_over": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "timeout": {
+          "count": 0,
+          "probability": 0.0
+        }
+      }
+    },
+    "1.0": {
+      "episodes": 200,
+      "successes": 194,
+      "success_rate": 0.97,
+      "success_probability_95ci": [
+        0.9361,
+        0.9862
+      ],
+      "mean_score": 88.11,
+      "outcome_probabilities": {
+        "landed": {
+          "count": 194,
+          "probability": 0.97
+        },
+        "missed_pad": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_fast": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "sideways_speed": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "too_tilted": {
+          "count": 4,
+          "probability": 0.02
+        },
+        "out_of_bounds": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "fell_over": {
+          "count": 0,
+          "probability": 0.0
+        },
+        "timeout": {
+          "count": 2,
+          "probability": 0.01
+        }
+      }
+    }
+  }
+}

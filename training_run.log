@@ -1,0 +1,30 @@
+Teacher warm start: demos=200 transitions=130661 bc_steps=2500 final_mse=0.00035
+PPO 3D MuJoCo: timesteps=450000 envs=8 chunk=20480 curriculum=none obs=12 actions=3 seed=42
+  eval t=      0  level=1.00  success=30/30 (100%)  reward= 1050.4  std=0.14 train_ep=   0.0 len=  0.0  elapsed=14.0s
+  eval t=  20480  level=1.00  success=30/30 (100%)  reward= 1049.3  std=0.14 train_ep=1044.0 len=732.9  elapsed=43.3s
+  eval t=  40960  level=1.00  success=30/30 (100%)  reward= 1048.0  std=0.13 train_ep=1048.1 len=729.7  elapsed=66.2s
+  eval t=  61440  level=1.00  success=30/30 (100%)  reward= 1048.9  std=0.14 train_ep=1050.1 len=730.5  elapsed=90.4s
+  eval t=  81920  level=1.00  success=30/30 (100%)  reward= 1051.7  std=0.13 train_ep=1041.4 len=735.4  elapsed=114.2s
+  eval t= 102400  level=1.00  success=30/30 (100%)  reward= 1051.6  std=0.14 train_ep=1043.9 len=734.1  elapsed=135.2s
+  eval t= 122880  level=1.00  success=30/30 (100%)  reward= 1043.9  std=0.13 train_ep=1031.1 len=729.4  elapsed=155.8s
+  eval t= 143360  level=1.00  success=30/30 (100%)  reward= 1043.6  std=0.13 train_ep=1010.5 len=725.6  elapsed=175.3s
+  eval t= 163840  level=1.00  success=29/30 (97%)  reward=  996.3  std=0.13 train_ep=1007.0 len=718.0  elapsed=195.7s
+  eval t= 184320  level=1.00  success=28/30 (93%)  reward=  963.4  std=0.13 train_ep= 965.8 len=702.9  elapsed=215.6s
+  eval t= 204800  level=1.00  success=28/30 (93%)  reward=  960.3  std=0.13 train_ep= 942.2 len=693.5  elapsed=238.7s
+  eval t= 225280  level=1.00  success=28/30 (93%)  reward=  955.9  std=0.13 train_ep= 914.3 len=671.4  elapsed=264.0s
+  eval t= 245760  level=1.00  success=28/30 (93%)  reward=  951.3  std=0.14 train_ep= 848.3 len=657.4  elapsed=285.4s
+  eval t= 266240  level=1.00  success=28/30 (93%)  reward=  944.2  std=0.13 train_ep= 836.0 len=642.3  elapsed=303.9s
+  eval t= 286720  level=1.00  success=28/30 (93%)  reward=  944.3  std=0.14 train_ep= 789.3 len=639.3  elapsed=326.5s
+  eval t= 307200  level=1.00  success=28/30 (93%)  reward=  939.0  std=0.13 train_ep= 816.2 len=630.2  elapsed=349.4s
+  eval t= 327680  level=1.00  success=28/30 (93%)  reward=  944.2  std=0.14 train_ep= 789.3 len=633.6  elapsed=372.0s
+  eval t= 348160  level=1.00  success=28/30 (93%)  reward=  941.4  std=0.13 train_ep= 776.3 len=623.2  elapsed=391.1s
+  eval t= 368640  level=1.00  success=27/30 (90%)  reward=  912.4  std=0.14 train_ep= 761.1 len=623.8  elapsed=410.4s
+  eval t= 389120  level=1.00  success=26/30 (87%)  reward=  873.0  std=0.14 train_ep= 734.3 len=611.2  elapsed=429.7s
+  eval t= 409600  level=1.00  success=25/30 (83%)  reward=  822.8  std=0.14 train_ep= 760.2 len=605.1  elapsed=446.0s
+  eval t= 430080  level=1.00  success=24/30 (80%)  reward=  790.2  std=0.14 train_ep= 728.6 len=595.9  elapsed=464.4s
+  eval t= 450560  level=1.00  success=26/30 (87%)  reward=  864.5  std=0.14 train_ep= 704.5 len=595.6  elapsed=482.1s
+Best dev: 100% success, reward 1051.7, timesteps 81920
+NumPy export max action diff: 1.05e-07
+Saved policy: C:\Users\Admin\.config\freebuff-desktop\local-projects\4fd5d8f8-9ea8-4e94-a9f5-173bc824f1c9\rocket-landing\models\ppo3d_policy.json
+Saved metrics: C:\Users\Admin\.config\freebuff-desktop\local-projects\4fd5d8f8-9ea8-4e94-a9f5-173bc824f1c9\rocket-landing\models\ppo3d_metrics.json
+Test drops: PPO 294/300, random 0/300

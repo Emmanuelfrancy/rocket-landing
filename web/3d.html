@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TriThrust 3D — Teach an AI to land a rocket in 3D</title>
+  <meta name="description" content="A 3D reinforcement learning project: a PPO policy learns to land a rocket in the MuJoCo physics engine.">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/3d.css">
+</head>
+<body>
+  <a class="skip-link" href="#simulation">Skip to simulation</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="TriThrust, back to top">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#68f0c2"/>
+          <path d="M32 8 C41 16 45 27 45 40 L38 48 H26 L19 40 C19 27 23 16 32 8 Z" fill="#06101e"/>
+          <circle cx="32" cy="29" r="5" fill="#68f0c2"/>
+          <path d="M26 48 L22 57 L29 54 Z M38 48 L42 57 L35 54 Z" fill="#ff9452"/>
+          <rect x="29" y="48" width="6" height="10" rx="3" fill="#ff9452"/>
+        </svg>
+        <span class="brand-name">TRI<span>THRUST</span> <span class="brand-3d">3D</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Page sections">
+        <a href="#simulation">Simulation</a>
+        <a href="#results">Results</a>
+        <a href="#method">Method</a>
+        <a href="/">2D version</a>
+      </nav>
+      <span class="header-tag">MuJoCo 3D · PPO</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============================== HERO ============================== -->
+    <section class="container hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Reinforcement learning · MuJoCo 3D physics</p>
+        <h1>Teach an AI to<br><span class="hero-accent">land in 3D.</span></h1>
+        <p class="lede">
+          A PPO pilot learns 3D thrust, lean and side-jet control inside the MuJoCo physics engine.
+          A short warm start from a rule-based teacher shows it the basics. Then PPO improves the
+          pilot with its own landing reward.
+        </p>
+      </div>
+      <aside class="profile-card" aria-label="Mission profile">
+        <p class="profile-title">Mission profile</p>
+        <dl class="profile-list">
+          <div><dt>Vehicle</dt><dd>3D lunar rocket</dd></div>
+          <div><dt>Physics</dt><dd>MuJoCo rigid body · 3D</dd></div>
+          <div><dt>Engines</dt><dd>1 main + 4 side jets</dd></div>
+          <div><dt>Pilot</dt><dd>12 → 64 → 64 → 3 PPO policy</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <!-- ============================== SIMULATION ============================== -->
+    <section class="container sim-section" id="simulation" aria-labelledby="sim-title">
+      <h2 class="visually-hidden" id="sim-title">Live 3D landing simulation</h2>
+
+      <div class="sim-grid">
+        <div class="stage-panel">
+          <div class="stage-toolbar">
+            <div class="pilot-switch" role="group" aria-label="Choose a pilot">
+              <button type="button" class="pilot-btn is-active" data-pilot="ppo" aria-pressed="true">
+                PPO pilot <span class="tab-tag">RL</span>
+              </button>
+              <button type="button" class="pilot-btn" data-pilot="random" aria-pressed="false">Random</button>
+            </div>
+            <div class="stage-actions">
+              <div class="speed-switch" role="group" aria-label="Playback speed">
+                <button type="button" class="speed-btn" data-speed="1" aria-pressed="false">1×</button>
+                <button type="button" class="speed-btn is-active" data-speed="2" aria-pressed="true">2×</button>
+                <button type="button" class="speed-btn" data-speed="4" aria-pressed="false">4×</button>
+              </div>
+              <button type="button" class="btn btn-ghost" id="replayBtn3d" title="Replay this drop">Replay</button>
+              <button type="button" class="btn btn-primary" id="newDropBtn3d" title="Fly the same pilot on a new random drop">New drop</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap" id="canvasWrap3d">
+            <canvas id="sky3d" aria-label="Interactive 3D rocket landing simulation"></canvas>
+            <div class="canvas-label" id="dropLabel3d"><span class="live-dot"></span> DROP <span id="dropSeed3d">—</span></div>
+            <div class="result-toast" id="resultToast3d" hidden aria-live="polite"></div>
+            <div class="orbit-hint">Drag to orbit · scroll to zoom</div>
+          </div>
+
+          <div class="stage-footer">
+            <p><span class="legend-line"></span> 3D flight path</p>
+            <p id="stageNote3d">PPO chooses main throttle and a wanted lean. The mixer fires the side jets to hold attitude.</p>
+          </div>
+        </div>
+
+        <aside class="telemetry" aria-label="Flight telemetry">
+          <div class="panel-head">
+            <span class="panel-kicker">Telemetry</span>
+            <span class="status-chip is-flying" id="statusChip3d">On approach</span>
+          </div>
+
+          <div class="alt-readout">
+            <div class="alt-line"><span class="alt-number" id="altValue3d">—</span><span class="alt-unit">m</span></div>
+            <p class="alt-caption">Base height above the pad</p>
+          </div>
+
+          <div class="metric-grid">
+            <div class="metric">
+              <span class="metric-label">Vertical speed</span>
+              <span class="metric-value" id="vsValue3d">—</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Horizontal speed</span>
+              <span class="metric-value" id="hsValue3d">—</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Tilt</span>
+              <span class="metric-value" id="tiltValue3d">—</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Elapsed</span>
+              <span class="metric-value" id="timeValue3d">—</span>
+            </div>
+          </div>
+
+          <div class="fuel-block">
+            <div class="fuel-head">
+              <span class="metric-label">Fuel</span>
+              <span class="fuel-value" id="fuelValue3d">—</span>
+            </div>
+            <div class="fuel-track" id="fuelTrack3d" role="progressbar" aria-label="Fuel remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <div class="fuel-fill" id="fuelFill3d"></div>
+            </div>
+          </div>
+
+          <div class="engines-block engines-3d">
+            <div class="engines-head">
+              <span class="metric-label">Engine throttle</span>
+              <span class="engines-note">0–100%</span>
+            </div>
+            <div class="engine-row">
+              <span class="engine-name">Main</span>
+              <div class="engine-track"><div class="engine-fill engine-main" id="thrMain"></div></div>
+              <span class="engine-val" id="thrMainVal">0%</span>
+            </div>
+            <div class="engine-row">
+              <span class="engine-name">Left jet</span>
+              <div class="engine-track"><div class="engine-fill engine-left" id="thrLeft"></div></div>
+              <span class="engine-val" id="thrLeftVal">0%</span>
+            </div>
+            <div class="engine-row">
+              <span class="engine-name">Right jet</span>
+              <div class="engine-track"><div class="engine-fill engine-right" id="thrRight"></div></div>
+              <span class="engine-val" id="thrRightVal">0%</span>
+            </div>
+            <div class="engine-row">
+              <span class="engine-name">Front jet</span>
+              <div class="engine-track"><div class="engine-fill engine-front" id="thrFront"></div></div>
+              <span class="engine-val" id="thrFrontVal">0%</span>
+            </div>
+            <div class="engine-row">
+              <span class="engine-name">Back jet</span>
+              <div class="engine-track"><div class="engine-fill engine-back" id="thrBack"></div></div>
+              <span class="engine-val" id="thrBackVal">0%</span>
+            </div>
+          </div>
+
+          <div class="limits-box">
+            <p class="limits-title">Safe 3D touchdown window</p>
+            <div class="limit-chips">
+              <span>Vertical ≤ 1.5 m/s</span>
+              <span>Horizontal ≤ 0.8 m/s</span>
+              <span>Tilt ≤ 6.9°</span>
+              <span>Pad radius 3.5 m</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================== RESULTS ============================== -->
+    <section class="container results" id="results" aria-labelledby="results-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Evidence</p>
+          <h2 id="results-title">It learns to land in 3D.</h2>
+        </div>
+        <p class="section-lede">
+          Test drops use fresh 3D start positions, speeds, tilts and fuel loads.
+          None of them were used to train the PPO policy or choose its checkpoint.
+        </p>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <p class="kpi-label">Unseen 3D drops landed</p>
+          <p class="kpi-value" id="kpiTest3d">—</p>
+          <p class="kpi-note" id="kpiTestNote3d">—</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Mean landing score</p>
+          <p class="kpi-value" id="kpiScore3d">—</p>
+          <p class="kpi-note" id="kpiScoreNote3d">—</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">PPO training steps</p>
+          <p class="kpi-value" id="kpiSteps3d">—</p>
+          <p class="kpi-note" id="kpiStepsNote3d">—</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Policy parameters</p>
+          <p class="kpi-value" id="kpiParams3d">—</p>
+          <p class="kpi-note" id="kpiParamsNote3d">—</p>
+        </article>
+      </div>
+
+      <div class="charts-grid">
+        <article class="chart-card chart-wide">
+          <div class="card-head">
+            <div>
+              <h3>Learning to land in 3D</h3>
+              <p>Landing success on validation drops during training.</p>
+            </div>
+            <span class="card-badge">PPO · MuJoCo</span>
+          </div>
+          <div class="chart-holder" id="successChart3d" role="img" aria-label="Line chart: landing success rises during PPO training in MuJoCo 3D physics."></div>
+          <p class="chart-foot">
+            At step 0 the pilot copies a hand-written teacher from 200 demo drops. Then PPO collects
+            rollouts in parallel MuJoCo worlds, estimates which actions helped the reward, and
+            updates the policy with small clipped gradient steps.
+          </p>
+        </article>
+
+        <article class="chart-card">
+          <div class="card-head">
+            <div>
+              <h3>Reward climbs as crashes fall</h3>
+              <p>Mean landing reward on validation drops during training.</p>
+            </div>
+          </div>
+          <div class="chart-holder" id="rewardChart3d" role="img" aria-label="Line chart: mean reward rises during PPO training."></div>
+        </article>
+      </div>
+
+      <article class="table-card">
+        <div class="card-head">
+          <div>
+            <h3 id="testTitle3d">Held-out test: 300 drops, seeds 50,000–50,299</h3>
+            <p>Both pilots fly the exact same 300 drops. Landing score rewards a gentle, low-fuel landing.</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th scope="col">Pilot</th>
+                <th scope="col">Landed</th>
+                <th scope="col">Success</th>
+                <th scope="col">Mean score</th>
+                <th scope="col">Fuel used</th>
+                <th scope="col">Worst touchdown speed</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody3d">
+              <tr><td colspan="6">Loading results…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-foot" id="tableFoot3d"></p>
+      </article>
+    </section>
+
+    <!-- ============================== METHOD ============================== -->
+    <section class="container method" id="method" aria-labelledby="method-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Method</p>
+          <h2 id="method-title">How the AI learns to land in 3D.</h2>
+        </div>
+        <p class="section-lede">
+          The project uses PPO, a reinforcement-learning algorithm used for robot control,
+          inside the MuJoCo physics engine. A rule-based teacher gives the pilot a warm start.
+          Then PPO improves the pilot with its own landing reward.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-num">01</span>
+          <h3>Run MuJoCo 3D physics</h3>
+          <p>MuJoCo simulates a free-flying rigid rocket with inertia, lunar gravity, ground contact, 3D tilt and four side jets.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">02</span>
+          <h3>Command thrust and lean</h3>
+          <p>The policy reads 12 numbers: x, y, height, three speeds, two tilt values, three spin rates and fuel. It outputs a main throttle and a wanted lean in x and y.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">03</span>
+          <h3>Warm start, then PPO</h3>
+          <p>A rule-based teacher flies 200 demo drops. The policy copies it by supervised learning. Then PPO tries actions, scores each drop with the landing reward, and improves the policy. Crashes score low; a soft landing on the pad scores high.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">04</span>
+          <h3>Test on unseen drops</h3>
+          <p>The best checkpoint flies 300 new drops. A random-action pilot flies the same drops for comparison. The policy is never changed after testing.</p>
+        </article>
+      </div>
+
+      <div class="physics-card">
+        <div class="physics-copy">
+          <p class="panel-kicker">The MuJoCo model</p>
+          <h3>Real rigid-body physics, in 3D.</h3>
+          <p>
+            MuJoCo integrates the rocket as one free rigid body. Thrust follows the body axis.
+            Side jets add torque. Gravity pulls down. The floor is a contact surface with friction.
+            The attitude mixer is hand-written; PPO learns the guidance policy.
+          </p>
+          <ul class="physics-points">
+            <li><strong>Step:</strong> 20 ms control step, with up to 18 s per drop.</li>
+            <li><strong>Control:</strong> main engine throttle, wanted lean in x and y, and four side jets through a PD attitude loop.</li>
+            <li><strong>Limits:</strong> 900 kg mass, 12.6 kN main thrust, 1.5 kN·m side torque, 3.5 m pad radius.</li>
+            <li><strong>Not modelled:</strong> 3D contact shape detail, air drag, mass loss from fuel, engine transients.</li>
+          </ul>
+        </div>
+        <div class="equations" aria-label="Physics and control equations">
+          <div class="equation"><span>Main thrust</span><code>F = T<sub>max</sub> u z<sub>body</sub></code></div>
+          <div class="equation"><span>Attitude torque</span><code>τ = K<sub>p</sub> (z<sub>body</sub> × z<sub>want</sub>) − K<sub>d</sub> ω</code></div>
+          <div class="equation"><span>Safe landing</span><code>r ≤ 3.5 m · |v<sub>z</sub>| ≤ 1.5 · v<sub>h</sub> ≤ 0.8 · θ ≤ 0.12 rad</code></div>
+          <div class="equation"><span>Reward</span><code>r<sub>t</sub> = 0.1 + 300 Δφ − 0.05 u − 0.03 r − pad bonus + 500 landing / −400 crash / −450 timeout</code></div>
+          <p class="equation-note">
+            z<sub>body</sub> = rocket up axis · z<sub>want</sub> = wanted lean · ω = spin · φ = progress
+            toward a soft, upright landing near the pad · PPO updates the policy network.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="brand-name footer-brand">TRI<span>THRUST</span> 3D</span>
+        <p>A 3D reinforcement-learning project: MuJoCo physics, PPO training, evaluation and live demo.</p>
+      </div>
+      <p class="footer-stack">Python · MuJoCo · PyTorch · Stable-Baselines3 · Flask · Canvas</p>
+    </div>
+  </footer>
+
+  <script src="/static/3d.js"></script>
+</body>
+</html>

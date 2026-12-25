@@ -1,0 +1,171 @@
+{
+  "project": "TriThrust",
+  "trained_at": "2026-12-23T11:35:53+00:00",
+  "model": {
+    "type": "Linear neural network + attitude motor mixer",
+    "architecture": [
+      7,
+      2
+    ],
+    "hidden_layers": [],
+    "activation": "tanh hidden; sigmoid thrust; tanh lean command",
+    "parameters": 16,
+    "inputs": [
+      "x",
+      "y",
+      "vx",
+      "vy",
+      "angle",
+      "omega",
+      "fuel"
+    ],
+    "observation_scale": [
+      40.0,
+      200.0,
+      10.0,
+      10.0,
+      0.6,
+      0.6,
+      320.0
+    ],
+    "outputs": [
+      "base throttle",
+      "lean-angle command"
+    ],
+    "motor_mixer": "PD attitude loop: Kp 5.0, Kd 3.6, max lean 0.50 rad"
+  },
+  "training": {
+    "method": "Augmented Random Search (trial-and-error reinforcement learning)",
+    "policy": "7 \u2192 2 linear network",
+    "iterations": 180,
+    "directions": 16,
+    "rollouts_per_direction": 4,
+    "top_directions": 8,
+    "noise": 0.05,
+    "step_size": 0.05,
+    "random_seed": 42,
+    "training_episodes": 23040,
+    "best_iteration": 180,
+    "train_seconds": 77.8,
+    "reward": {
+      "progress_scale": 300.0,
+      "alive_bonus": 0.2,
+      "landing_bonus": 500.0,
+      "crash_penalty": -400.0,
+      "fuel_cost": 0.02
+    }
+  },
+  "dev": {
+    "episodes": 30,
+    "seed_start": 20000,
+    "history": [
+      {
+        "iteration": 0,
+        "dev_success_rate": 0.0,
+        "dev_reward": -284.3218707758368,
+        "mean_steps": 569.4
+      },
+      {
+        "iteration": 20,
+        "dev_success_rate": 0.06666666666666667,
+        "dev_reward": -46.37009084256065,
+        "mean_steps": 1006.5333333333333
+      },
+      {
+        "iteration": 40,
+        "dev_success_rate": 0.26666666666666666,
+        "dev_reward": 151.66835498403125,
+        "mean_steps": 752.1333333333333
+      },
+      {
+        "iteration": 60,
+        "dev_success_rate": 0.8666666666666667,
+        "dev_reward": 815.4803373681141,
+        "mean_steps": 1012.5666666666667
+      },
+      {
+        "iteration": 80,
+        "dev_success_rate": 1.0,
+        "dev_reward": 900.0328141208407,
+        "mean_steps": 931.9333333333333
+      },
+      {
+        "iteration": 100,
+        "dev_success_rate": 1.0,
+        "dev_reward": 919.5937246552536,
+        "mean_steps": 963.0
+      },
+      {
+        "iteration": 120,
+        "dev_success_rate": 1.0,
+        "dev_reward": 880.2734268275071,
+        "mean_steps": 849.4333333333333
+      },
+      {
+        "iteration": 140,
+        "dev_success_rate": 1.0,
+        "dev_reward": 923.6781048130231,
+        "mean_steps": 902.8
+      },
+      {
+        "iteration": 160,
+        "dev_success_rate": 0.9666666666666667,
+        "dev_reward": 935.8233521475852,
+        "mean_steps": 1066.7666666666667
+      },
+      {
+        "iteration": 180,
+        "dev_success_rate": 1.0,
+        "dev_reward": 951.483662164207,
+        "mean_steps": 988.7333333333333
+      }
+    ],
+    "best_success_rate": 1.0,
+    "best_reward": 951.483662164207
+  },
+  "test": {
+    "episodes": 300,
+    "seed_start": 50000,
+    "seed_end": 50299,
+    "ai": {
+      "episodes": 300,
+      "successes": 298,
+      "success_rate": 0.9933,
+      "failure_reasons": {
+        "landed": 298,
+        "timeout": 2
+      },
+      "mean_score": 92.49,
+      "mean_fuel_used": 48.76,
+      "mean_fuel_percent": 15.2,
+      "mean_duration": 49.7,
+      "worst_touchdown_vy": 1.55,
+      "worst_touchdown_vx": 0.55,
+      "worst_touchdown_angle_deg": 2.0
+    },
+    "expert": {
+      "episodes": 300,
+      "successes": 300,
+      "success_rate": 1.0,
+      "failure_reasons": {
+        "landed": 300
+      },
+      "mean_score": 93.33,
+      "mean_fuel_used": 31.81,
+      "mean_fuel_percent": 9.9,
+      "mean_duration": 31.44,
+      "worst_touchdown_vy": 1.56,
+      "worst_touchdown_vx": 0.2,
+      "worst_touchdown_angle_deg": 1.99
+    },
+    "random": {
+      "episodes": 300,
+      "successes": 0,
+      "success_rate": 0.0,
+      "failure_reasons": {
+        "fell_over": 196,
+        "out_of_bounds": 104
+      }
+    }
+  }
+}
