@@ -1,5 +1,9 @@
 # TriThrust — Teach an AI to land a rocket
 
+**Live demo:** https://rocket-landing-ghdg.onrender.com (2D at `/`, 3D at `/3d`).
+It runs on Render's free plan, so the first visit after 15 idle minutes can take
+about a minute to wake up.
+
 A reinforcement-learning project: a tiny neural network learns to land a
 three-engine rocket in a 2D physics simulator by trial and error. It starts
 with random weights, crashes, reads its reward, and improves. It never copies
