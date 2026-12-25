@@ -250,6 +250,7 @@ def episode():
 
 
 if __name__ == "__main__":
-    port = int(os.environ.get("TRITHRUST_PORT", "5050"))
-    print(f"TriThrust demo: http://127.0.0.1:{port}")
-    app.run(host="127.0.0.1", port=port, debug=False, threaded=True)
+    port = int(os.environ.get("PORT") or os.environ.get("TRITHRUST_PORT", "5050"))
+    host = os.environ.get("HOST", "127.0.0.1" if "PORT" not in os.environ else "0.0.0.0")
+    print(f"TriThrust demo: http://{host}:{port}")
+    app.run(host=host, port=port, debug=False, threaded=True)
